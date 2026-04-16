@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarim Vault</title>
+
+<style>
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+}
+
+.header {
+  text-align:center;
+  padding:30px;
+}
+.header h1 { font-size:34px; margin:0; }
+.header p { color:#64748b; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  padding:40px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.category {
+  background:white;
+  padding:50px;
+  border-radius:25px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:22px;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.category:hover {
+  transform:scale(1.05);
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.icon { font-size:60px; margin-bottom:15px; }
+
+.files {
+  display:none;
+  padding:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.file-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.card {
+  background:white;
+  border-radius:18px;
+  padding:15px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.name {
+  margin-top:10px;
+  font-size:15px;
+}
+
+.viewer {
+  display:none;
+  padding:20px;
+}
+
+.viewer-content {
+  max-width:900px;
+  margin:auto;
+}
+
+.back {
+  margin:20px;
+  cursor:pointer;
+  color:#2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Sarim’s Vault</h1>
+  <p>Important Backup Files</p>
+</div>
+
+<div class="grid" id="categories">
+  <div class="category" onclick="openCategory('images')">
+    <div class="icon">🖼️</div>Images
+  </div>
+
+  <div class="category" onclick="openCategory('music')">
+    <div class="icon">🎵</div>Music
+  </div>
+
+  <div class="category" onclick="openCategory('docs')">
+    <div class="icon">📄</div>Documents
+  </div>
+</div>
+
+<!-- IMAGES -->
+<div id="images" class="files">
+  <div class="back" onclick="goBack()">← Back</div>
+  <div class="file-grid">
+
+    <div class="card" onclick="openViewer('img','game.png')">
+      <img src="game.png">
+      <div class="name">Game Image</div>
+    </div>
+
+    <div class="card" onclick="openViewer('img','insect1.jpeg')">
+      <img src="insect1.jpeg">
+      <div class="name">Insect 1</div>
+    </div>
+
+    <div class="card" onclick="openViewer('img','insect2.jpeg')">
+      <img src="insect2.jpeg">
+      <div class="name">Insect 2</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MUSIC -->
+<div id="music" class="files">
+  <div class="back" onclick="goBack()">← Back</div>
+  <div class="file-grid">
+
+    <div class="card" onclick="openViewer('audio','song.mp3')">
+      <div class="icon">🎵</div>
+      <div class="name">Song</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DOCUMENTS -->
+<div id="docs" class="files">
+  <div class="back" onclick="goBack()">← Back</div>
+  <div class="file-grid">
+
+    <div class="card" onclick="openViewer('pdf','notes.pdf')">
+      <div class="icon">📄</div>
+      <div class="name">Notes</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEWER -->
+<div id="viewer" class="viewer">
+  <div class="back" onclick="closeViewer()">← Back</div>
+  <div class="viewer-content" id="viewerContent"></div>
+</div>
+
+<script>
+function openCategory(id){
+  document.getElementById("categories").style.display="none";
+  document.querySelectorAll(".files").forEach(f=>f.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+function goBack(){
+  document.querySelectorAll(".files").forEach(f=>f.style.display="none");
+  document.getElementById("categories").style.display="grid";
+}
+
+function openViewer(type, src){
+  document.querySelectorAll(".files").forEach(f=>f.style.display="none");
+  document.getElementById("viewer").style.display="block";
+
+  let content = "";
+
+  if(type==="img"){
+    content = `<img src="${src}" style="width:100%">`;
+  }
+  else if(type==="audio"){
+    content = `<audio src="${src}" controls style="width:100%"></audio>`;
+  }
+  else if(type==="pdf"){
+    content = `<iframe src="${src}" style="width:100%;height:80vh;"></iframe>`;
+  }
+
+  document.getElementById("viewerContent").innerHTML = content;
+}
+
+function closeViewer(){
+  document.getElementById("viewer").style.display="none";
+  document.getElementById("categories").style.display="grid";
+}
+</script>
+
+</body>
+</html>
